@@ -1,4 +1,3 @@
-<h2>Edit Actor</h2>
-
-<app-actors-form (postForm)="saveChanges($event)" [model]="model"></app-actors-form>
-<!-- Compare this snippet from src/app/actors/actors-form/actors-form.component.ts: -->
+<app-edit-entity [formComponent]="actorsForm" title="Edit Actor" [id]="id"
+indexRoute="/actors"
+></app-edit-entity>

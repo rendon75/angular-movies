@@ -7,7 +7,7 @@
 
   <h4>Select the location of the movie theater:</h4>
 
-  <app-map [initialCoordinate]="initialCoordinate" (coordinateSelected)="handleCoordinateSelection($event)"></app-map>
+  <app-map [initialCoordinates]="initialCoordinate" (coordinateSelected)="handleCoordinateSelection($event)" [readOnlyMode]="false"></app-map>
 
   <div class="buttons-container">
     <button mat-flat-button [disabled]="form.invalid">

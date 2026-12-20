@@ -1,10 +1,15 @@
 <h2>Create Movie</h2>
 
-<app-movies-form
-(postFormSubmit)="saveChanges($event)"
-[selectedGenres]="selectedGenres"
-[nonSelectedGenres]="nonSelectedGenres"
-[selectedTheaters]="selectedTheaters"
-[nonSelectedTheaters]="nonSelectedTheaters"
-[selectedActors]="selectedActors">
-</app-movies-form>
+@if (nonSelectedGenres.length > 0){
+  <app-movies-form
+  (postFormSubmit)="saveChanges($event)"
+  [selectedGenres]="selectedGenres"
+  [nonSelectedGenres]="nonSelectedGenres"
+  [selectedTheaters]="selectedTheaters"
+  [nonSelectedTheaters]="nonSelectedTheaters"
+  [selectedActors]="selectedActors">
+  </app-movies-form>
+} @else {
+  <app-loading></app-loading>
+}
+

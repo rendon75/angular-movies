@@ -1,37 +1,55 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MoviesFormComponent } from "../movies-form/movies-form.component";
 import { MovieCreationDTO } from '../movies.models';
 import { MultipleSelectorDTO } from '../../shared/components/multiple-selector/MultipleSelectorDTO';
 import { ActorAutoCompleteDTO } from '../../actors/actors.models';
+import { MoviesService } from '../movies.service';
+import { Router } from '@angular/router';
+import { extractErrors } from '../../shared/functions/extractErrors';
+import { LoadingComponent } from '../../shared/components/loading/loading.component';
 
 @Component({
   selector: 'app-create-movie',
   standalone: true,
-  imports: [MoviesFormComponent],
+  imports: [MoviesFormComponent, LoadingComponent],
   templateUrl: './create-movie.component.html',
   styleUrl: './create-movie.component.css'
 })
 export class CreateMovieComponent {
 
-  nonSelectedGenres: MultipleSelectorDTO[] = [
-    {key: 1, description: 'Drama'},
-    {key: 2, description: 'Action'},
-    {key: 3, description: 'Comedy'},
-  ]
-
+  nonSelectedGenres: MultipleSelectorDTO[] = []
   selectedGenres: MultipleSelectorDTO[] = [];
-
-  nonSelectedTheaters: MultipleSelectorDTO[] = [
-    {key: 1, description: 'Acropolis'},
-    {key: 2, description: 'Agora Mall'},
-  ]
-
+  nonSelectedTheaters: MultipleSelectorDTO[] = [];
   selectedTheaters: MultipleSelectorDTO[] = [];
-
   selectedActors: ActorAutoCompleteDTO[] = [];
+
+  moviesService = inject(MoviesService);
+  errors: string[] = [];
+  router = inject(Router);
+
+  constructor() {
+    this.moviesService.postGet().subscribe({
+      next: (response) => {
+        this.nonSelectedGenres = response.genres.map(genre => {
+          return <MultipleSelectorDTO>{ key: genre.id, description: genre.name }
+        });
+
+        this.nonSelectedTheaters = response.theaters.map(theater => {
+          return <MultipleSelectorDTO>{ key: theater.id, description: theater.name }
+        });
+      },
+      error: (err) => this.errors = err
+    });
+  }
 
   saveChanges(movie: MovieCreationDTO): void {
     // Logic to save the movie
-    console.log('Movie saved:', movie);
+    this.moviesService.create(movie).subscribe({
+      next: () => this.router.navigate(['/movies']),
+      error: (err) => {
+        const errors = extractErrors(err);
+        this.errors = errors;
+      }
+    });
   }
 }

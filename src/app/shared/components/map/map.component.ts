@@ -13,15 +13,29 @@ import { Coordinate } from './coordinate.model';
 export class MapComponent implements OnInit {
 
   @Input()
-  initialCoordinate: Coordinate[] = [];
+  initialCoordinates: Coordinate[] = [];
+
+  @Input()
+  readOnlyMode: boolean = false;
 
   @Output()
   coordinateSelected = new EventEmitter<Coordinate>();
 
   ngOnInit(): void {
-    this.layers = this.initialCoordinate.map(value => {
-      return marker([value.latitude, value.longitude], this.markerOptions);
-    })
+    this.layers = this.initialCoordinates.map(value => {
+
+      const myMarker = marker([value.latitude, value.longitude], this.markerOptions);
+
+      if (value.text){
+        myMarker.bindPopup(value.text, {autoClose: false, autoPan: false});
+      }
+
+      return myMarker;
+    });
+
+    // this.layers = this.initialCoordinates.map(value => {
+    //   return marker([value.latitude, value.longitude], this.markerOptions);
+    // })
   }
 
   markerOptions = {
@@ -42,11 +56,17 @@ export class MapComponent implements OnInit {
       })
     ],
     zoom: 14,
-    center: latLng(33.019365, -96.694920)
+    center: latLng(18.46993069205838, -69.93949640287083)
+    //center: latLng(33.019365, -96.694920)
   }
   layers: Marker<any>[] = [];
 
   handleClick(event: LeafletMouseEvent) {
+
+    if (this.readOnlyMode) {
+      return;
+    }
+
     const latitude = event.latlng.lat;
     const longitude = event.latlng.lng;
     console.log({lat: latitude, lng: longitude});

@@ -34,5 +34,11 @@
 </form>
 
 <app-movies-list [movies]="movies">
-  
 </app-movies-list>
+
+<mat-paginator [length]="totalRecordsCount"
+               [pageSize]="pagination.recordsPerPage"
+               [pageIndex]="pagination.page - 1"
+               [pageSizeOptions]="[5, 10, 50]"
+               (page)="handlePagination($event)">
+</mat-paginator>

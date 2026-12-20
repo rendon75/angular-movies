@@ -1,22 +1,40 @@
-import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  OnInit,
+  Output,
+} from '@angular/core';
+import {
+  FormBuilder,
+  FormControl,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
 import { TheaterCreationDTO, TheaterDTO } from '../theaters.models';
-import { MapComponent } from "../../shared/components/map/map.component";
+import { MapComponent } from '../../shared/components/map/map.component';
 import { Coordinate } from '../../shared/components/map/coordinate.model';
 
 @Component({
   selector: 'app-theaters-from',
   standalone: true,
-  imports: [MatFormFieldModule, ReactiveFormsModule, MatInputModule, MatButtonModule, RouterLink, MapComponent],
-  templateUrl: './theaters-from.component.html',
-  styleUrl: './theaters-from.component.css'
+  imports: [
+    MatFormFieldModule,
+    ReactiveFormsModule,
+    MatInputModule,
+    MatButtonModule,
+    RouterLink,
+    MapComponent,
+  ],
+  templateUrl: './theaters-form.component.html',
+  styleUrl: './theaters-form.component.css',
 })
-export class TheatersFromComponent implements OnInit {
-
+export class TheatersFormComponent implements OnInit {
   @Input()
   model?: TheaterDTO;
 
@@ -28,8 +46,10 @@ export class TheatersFromComponent implements OnInit {
   private formBuilder = inject(FormBuilder);
 
   form = this.formBuilder.group({
-    name: ['', {validators: [Validators.required]}],
-    coordinate: new FormControl<Coordinate | null>(null, {validators: [Validators.required]}),
+    name: ['', { validators: [Validators.required] }],
+    coordinate: new FormControl<Coordinate | null>(null, {
+      validators: [Validators.required],
+    }),
   });
 
   ngOnInit(): void {
@@ -37,7 +57,7 @@ export class TheatersFromComponent implements OnInit {
       this.form.patchValue(this.model);
       const coordinate: Coordinate = {
         latitude: this.model.latitude,
-        longitude: this.model.longitude
+        longitude: this.model.longitude,
       };
       this.form.controls.coordinate.setValue(coordinate);
       this.initialCoordinate.push(coordinate);
@@ -62,9 +82,9 @@ export class TheatersFromComponent implements OnInit {
     const theater = this.form.value as TheaterCreationDTO;
 
     theater.latitude = this.form.controls.coordinate.value?.latitude as number;
-    theater.longitude = this.form.controls.coordinate.value?.longitude as number;
+    theater.longitude = this.form.controls.coordinate.value
+      ?.longitude as number;
 
     this.postForm.emit(theater);
   }
-
 }

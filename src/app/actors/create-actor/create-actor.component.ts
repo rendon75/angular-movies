@@ -1,18 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ActorsFormComponent } from "../actors-form/actors-form.component";
-import { ActorCreationDTO } from '../actors.models';
+import { CreateEntityComponent } from "../../shared/components/create-entity/create-entity.component";
+import { CRUD_SERVICE_TOKEN } from '../../shared/providers/providers';
+import { ActorsService } from '../actors.service';
 
 @Component({
   selector: 'app-create-actor',
   standalone: true,
-  imports: [ActorsFormComponent],
+  imports: [CreateEntityComponent],
   templateUrl: './create-actor.component.html',
-  styleUrl: './create-actor.component.css'
+  styleUrl: './create-actor.component.css',
+  providers: [
+    {provide: CRUD_SERVICE_TOKEN, useClass: ActorsService}
+  ]
 })
 export class CreateActorComponent {
 
-  saveChanges(actor: ActorCreationDTO): void {
-    console.log('creating the actor', actor);
-  }
+  actorsForm = ActorsFormComponent;
 
 }

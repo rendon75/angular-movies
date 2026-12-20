@@ -1,22 +1,23 @@
 import { Component, Input, numberAttribute } from '@angular/core';
 import { TheaterCreationDTO, TheaterDTO } from '../theaters.models';
-import { TheatersFromComponent } from "../theaters-from/theaters-from.component";
+import { TheatersFormComponent } from '../theaters-form/theaters-form.component';
+import { TheatersService } from '../theaters.service';
+import { CRUD_SERVICE_TOKEN } from '../../shared/providers/providers';
+import { EditEntityComponent } from '../../shared/components/edit-entity/edit-entity.component';
 
 @Component({
   selector: 'app-edit-theater',
   standalone: true,
-  imports: [TheatersFromComponent],
+  imports: [TheatersFormComponent, EditEntityComponent],
   templateUrl: './edit-theater.component.html',
-  styleUrl: './edit-theater.component.css'
+  styleUrl: './edit-theater.component.css',
+  providers: [
+    { provide: CRUD_SERVICE_TOKEN, useClass: TheatersService }
+  ]
 })
 export class EditTheaterComponent {
+  @Input({ transform: numberAttribute })
+  id!: number;
 
-  @Input({transform: numberAttribute})
-    id!: number;
-
-  model: TheaterDTO = { id: 1, name: 'Acropolis', latitude: 33.019365, longitude: -96.694920 };
-
-  saveChanges(theater: TheaterCreationDTO) {
-    console.log('editing the theater', theater);
-  }
+  theatersForm = TheatersFormComponent;
 }

@@ -1,9 +1,10 @@
 <h2>Edit Movie</h2>
 
-<app-movies-form
-  [selectedActors]="selectedActors"
-  [selectedGenres]="selectedGenres"
-  [nonSelectedGenres]="nonSelectedGenres"
-  [selectedTheaters]="selectedTheaters"
+@if (model){
+<app-movies-form [selectedActors]="selectedActors" [selectedGenres]="selectedGenres"
+  [nonSelectedGenres]="nonSelectedGenres" [selectedTheaters]="selectedTheaters"
   [nonSelectedTheaters]="nonSelectedTheaters"
-  (postFormSubmit)="saveChanges($event)"></app-movies-form>
+  [model]="model" (postFormSubmit)="saveChanges($event)"></app-movies-form>
+} @else {
+  <app-loading></app-loading>
+}
